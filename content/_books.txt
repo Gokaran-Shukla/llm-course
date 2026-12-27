@@ -1,0 +1,194 @@
+! things sources
+= raschka | Raschka | Build a Large Language Model (From Scratch) | Sebastian Raschka | 2024 | the best single book for building a GPT with your own hands. | https://www.manning.com/books/build-a-large-language-model-from-scratch
+1 | Understanding large language models | 1.1 5.5
+2 | Working with text data | 2.1 2.2 6.1
+3 | Coding attention mechanisms | 4.1 4.2 4.3
+4 | Implementing a GPT model from scratch to generate text | 5.1 5.2 5.3 5.4
+5 | Pretraining on unlabeled data | 6.2 6.3 16.1
+6 | Fine-tuning for classification | 13.1
+7 | Fine-tuning to follow instructions | 14.1 22.3
+= reason | Raschka, Reasoning | Build a Reasoning Model (From Scratch) | Sebastian Raschka | 2026 | reasoning methods, each one coded step by step. | https://openlibrary.org/search?q=Build+a+Reasoning+Model+Raschka
+1 | Understanding reasoning models | 15.1
+2 | Generating text with a pretrained LLM | 16.1 17.1
+3 | Evaluating reasoning models | 22.1
+4 | Improving reasoning with inference-time scaling | 15.2
+= alammar | Alammar and Grootendorst | Hands-On Large Language Models | Jay Alammar and Maarten Grootendorst | 2024 | the clearest pictures of how these models work. | https://openlibrary.org/search?q=Hands-On+Large+Language+Models+Alammar
+1 | An introduction to large language models | 1.1 5.5
+2 | Tokens and embeddings | 2.2 3.1
+3 | Looking inside large language models | 5.4 8.1 8.2
+4 | Text classification | 19.2
+5 | Text clustering and topic modeling | 20.2
+6 | Prompt engineering | 19.2 15.1
+7 | Advanced text generation techniques and tools | 21.2
+8 | Semantic search and retrieval-augmented generation | 20.2 20.3
+9 | Multimodal large language models | 25.1 25.2 25.3
+10 | Creating text embedding models | 20.2
+11 | Fine-tuning representation models for classification | 13.1
+12 | Fine-tuning generation models | 13.2 14.4
+= tunstall | Tunstall, von Werra and Wolf | Natural Language Processing with Transformers | Lewis Tunstall, Leandro von Werra and Thomas Wolf | revised edition, 2022 | the practical way through the Hugging Face libraries. | https://openlibrary.org/search?q=Natural+Language+Processing+with+Transformers+Tunstall
+1 | Hello Transformers | 1.1
+2 | Text classification | 13.1
+3 | Transformer anatomy | 4.1 5.4 5.5
+4 | Multilingual named entity recognition | 2.2 13.1
+5 | Text generation | 16.1 16.2
+6 | Summarization | 22.1
+7 | Question answering | 20.1 20.3
+8 | Making transformers efficient in production | 18.1 18.4
+9 | Dealing with few to no labels | 19.1
+10 | Training transformers from scratch | 6.1 11.1 12.2
+11 | Future directions | 10.2 25.2
+= jurafsky | Jurafsky and Martin | Speech and Language Processing | Dan Jurafsky and James H. Martin | 3rd edition draft, August 2026 | the standard textbook of the field, free online. | free https://web.stanford.edu/~jurafsky/slp3/
+2 | Words and Tokens | 2.1 2.2
+3 | N-gram Language Models | 1.1 1.3 1.4
+4 | Logistic Regression and Text Classification | 1.2 3.5
+5 | Embeddings | 3.1 20.2
+6 | Neural Networks | 3.2 3.3 3.4
+7 | Transformers and Pretraining | 4.1 5.4 6.2
+8 | Post-training | 14.1 14.2 14.4
+9 | Masked Language Models | 5.5
+10 | Interpretability | 23.1 23.2
+11 | Information Retrieval and RAG | 20.1 20.3 20.4
+13 | Machine Translation | 5.5 16.2
+14 | RNNs and LSTMs | 9.1
+= burkov | Burkov | The Hundred-Page Language Models Book | Andriy Burkov | 2025 | the shortest complete way from counting to chatting. | https://www.thelmbook.com/
+1 | Machine Learning Basics | 3.3 3.5
+2 | Language Modeling Basics | 1.1 1.3 2.2
+3 | Recurrent Neural Network | 9.1
+4 | Transformer | 4.1 5.4 7.2
+5 | Large Language Model | 13.2 14.1 16.1
+= huyen | Huyen, AI Engineering | AI Engineering | Chip Huyen | 2025 | how to build products on top of foundation models, and how to test them. | https://openlibrary.org/search?q=AI+Engineering+Chip+Huyen
+1 | Introduction to building AI applications with foundation models | 26.1
+2 | Understanding foundation models | 10.2 14.3 16.1
+3 | Evaluation methodology | 22.1 22.3
+4 | Evaluate AI systems | 22.2 26.1
+5 | Prompt engineering | 19.2 24.2
+6 | RAG and agents | 20.3 21.2
+7 | Finetuning | 13.2 13.4
+8 | Dataset engineering | 11.1 11.4
+9 | Inference optimization | 17.2 17.3 17.4
+10 | AI engineering architecture and user feedback | 24.5
+= dmls | Huyen, ML Systems | Designing Machine Learning Systems | Chip Huyen | 2022 | what happens to a model after the training. | https://openlibrary.org/search?q=Designing+Machine+Learning+Systems+Huyen
+4 | Training data | 11.1
+6 | Model development and offline evaluation | 22.2 22.4
+7 | Model deployment and prediction service | 17.2 18.1
+11 | The human side of machine learning | 24.5
+= iusztin | Iusztin and Labonne | LLM Engineer's Handbook | Paul Iusztin and Maxime Labonne | 2024 | one complete project, from collecting data to operation. | https://openlibrary.org/search?q=LLM+Engineer%27s+Handbook
+3 | Data engineering | 11.1
+4 | RAG feature pipeline | 20.3
+5 | Supervised fine-tuning | 13.3 14.1
+6 | Fine-tuning with preference alignment | 14.4
+7 | Evaluating LLMs | 22.1 22.3
+8 | Inference optimization | 17.1 17.4 18.2
+9 | RAG inference pipeline | 20.3 20.4
+= lambert | Lambert | Reinforcement Learning from Human Feedback | Nathan Lambert | 2026 | everything about training after the pretraining, by a practitioner. | free https://rlhfbook.com/
+3 | Training overview | 14.3
+4 | Instruction fine-tuning | 14.1
+5 | Reward modeling | 14.2
+6 | Reinforcement learning | 14.3 15.3
+7 | Reasoning | 15.3 15.4
+12 | Synthetic data | 11.4
+13 | Tool use and function calling | 21.1
+14 | Over-optimization | 14.5
+15 | Regularization | 14.3
+16 | Evaluation | 22.1
+= berryman | Berryman and Ziegler | Prompt Engineering for LLMs | John Berryman and Albert Ziegler | 2024 | prompts as engineering, by two builders of a well-known programming assistant. | https://openlibrary.org/search?q=Prompt+Engineering+for+LLMs+Berryman
+2 | Understanding LLMs | 1.1 2.4
+3 | Moving to Chat | 14.1 2.3
+4 | Designing LLM Applications | 19.3
+5 | Prompt Content | 19.2
+6 | Assembling the Prompt | 19.2 7.4
+7 | Taming the Model | 16.3
+8 | Conversational Agency | 21.1 21.2
+9 | LLM Workflows | 21.3
+10 | Evaluating LLM Applications | 19.3 22.2
+= phoenix | Phoenix and Taylor | Prompt Engineering for Generative AI | James Phoenix and Mike Taylor | 2024 | five principles, tried out on text and on images. | https://openlibrary.org/search?q=Prompt+Engineering+for+Generative+AI+Phoenix
+1 | The Five Principles of Prompting | 19.2
+2 | Introduction to Large Language Models for Text Generation | 1.1
+5 | Vector Databases with FAISS and Pinecone | 20.2
+6 | Autonomous Agents with Memory and Tools | 21.2 21.3
+= albada | Albada | Building Applications with AI Agents | Michael Albada | 2025 | the parts of an agent, one after the other, up to several agents. | https://openlibrary.org/search?q=Building+Applications+with+AI+Agents+Albada
+2 | Designing Agent Systems | 21.2
+4 | Tool Use | 21.1
+5 | Orchestration | 21.2 21.3
+13 | Human-Agent Collaboration | 21.4 24.5
+= xiao | Xiao and Zhu | Foundations of Large Language Models | Tong Xiao and Jingbo Zhu | 2025 | the theory in one notation, free as an e-print. | free https://arxiv.org/abs/2501.09223
+1 | Pre-training | 5.5 6.2
+2 | Generative models | 5.4 7.2 7.3 12.2
+3 | Prompting | 19.1 19.2 15.1
+4 | Alignment | 14.1 14.2 14.4
+5 | Inference | 16.2 17.1 17.4
+= goodfellow | Goodfellow, Bengio and Courville | Deep Learning | Ian Goodfellow, Yoshua Bengio and Aaron Courville | 2016 | the mathematical foundations of neural networks, free online. | free https://www.deeplearningbook.org/
+3 | Probability and information theory | 1.3
+5 | Machine learning basics | 6.3 22.2
+6 | Deep feedforward networks | 3.3 5.3
+7 | Regularization for deep learning | 6.3
+8 | Optimization for training deep models | 3.5 6.2
+10 | Sequence modeling: recurrent and recursive nets | 9.1
+= d2l | Zhang and others | Dive into Deep Learning | Aston Zhang, Zachary C. Lipton, Mu Li and Alexander J. Smola | 2023 | each idea at once in text, formulas and code, free online. | free https://d2l.ai/
+9 | Recurrent neural networks | 1.3 9.1
+11 | Attention mechanisms and transformers | 4.1 4.3 5.4 25.1
+12 | Optimization algorithms | 3.5 6.2
+13 | Computational performance | 12.2
+15 | Natural language processing: pretraining | 2.2 3.1 5.5
+16 | Natural language processing: applications | 13.1
+= prince | Prince | Understanding Deep Learning | Simon J. D. Prince | 2023 | the best figures of all modern textbooks, free online. | free https://udlbook.github.io/udlbook/
+5 | Loss functions | 1.3
+6 | Fitting models | 3.5
+7 | Gradients and initialization | 3.3 6.4
+8 | Measuring performance | 6.3
+11 | Residual networks | 5.1 5.2
+12 | Transformers | 4.1 5.4 25.1
+18 | Diffusion models | 25.4
+19 | Reinforcement learning | 14.3
+21 | Deep learning and ethics | 24.3 24.4
+= bishop | Bishop and Bishop | Deep Learning: Foundations and Concepts | Christopher M. Bishop and Hugh Bishop | 2024 | a careful course with a strong chapter on transformers. | free https://www.bishopbook.com/
+7 | Gradient descent | 3.5
+8 | Backpropagation | 3.4
+12 | Transformers | 4.1 5.4 25.3
+14 | Sampling | 16.1
+20 | Diffusion models | 25.4
+= foster | Foster | Generative Deep Learning | David Foster | 2nd edition, 2023 | text, images and music side by side. | https://openlibrary.org/search?q=Generative+Deep+Learning+Foster
+8 | Diffusion Models | 25.4
+9 | Transformers | 4.1 5.4
+13 | Multimodal Models | 25.2 25.3
+= manning | Manning, Raghavan and Schütze | Introduction to Information Retrieval | Christopher D. Manning, Prabhakar Raghavan and Hinrich Schütze | 2008 | the foundations of every search engine, free online. | free https://nlp.stanford.edu/IR-book/
+6 | Scoring, term weighting and the vector space model | 20.1
+8 | Evaluation in information retrieval | 20.4
+11 | Probabilistic information retrieval | 20.1
+18 | Matrix decompositions and latent semantic indexing | 20.2
+19 | Web search basics | 11.2
+= sutton | Sutton and Barto | Reinforcement Learning: An Introduction | Richard S. Sutton and Andrew G. Barto | 2nd edition, 2018 | where the policy gradient comes from. | free http://incompleteideas.net/book/the-book-2nd.html
+2 | Multi-armed Bandits | 14.3
+13 | Policy Gradient Methods | 14.3 15.3
+= mackay | MacKay | Information Theory, Inference, and Learning Algorithms | David J. C. MacKay | 2003 | why predicting and compressing are the same thing. | free https://www.inference.org.uk/mackay/itila/
+2 | Probability, Entropy, and Inference | 1.3
+4 | The Source Coding Theorem | 1.3
+6 | Stream Codes | 1.3 2.2
+= molnar | Molnar | Interpretable Machine Learning | Christoph Molnar | 3rd edition, 2025 | what explanations of models can and can't do. | free https://christophm.github.io/interpretable-ml-book/
+= christian | Christian | The Alignment Problem | Brian Christian | 2020 | the history of a question, told through people. | https://openlibrary.org/search?q=The+Alignment+Problem+Christian
+= qai | Raschka, Q and AI | Machine Learning Q and AI | Sebastian Raschka | 2024 | thirty short answers to the questions between beginner and expert. | https://openlibrary.org/search?q=Machine+Learning+Q+and+AI+Raschka
+= cs224n | Stanford CS224N | Natural Language Processing with Deep Learning | Christopher Manning and others, Stanford University | course | the classic university course, with lectures on video. | https://web.stanford.edu/class/cs224n/
+= cs336 | Stanford CS336 | Language Modeling from Scratch | Percy Liang, Tatsunori Hashimoto and others, Stanford University | course | everything built by yourself, from the tokenizer to the cluster. | https://cs336.stanford.edu/
+= cs25 | Stanford CS25 | Transformers United | Stanford University | course | guest lectures by the people who built the models. | https://web.stanford.edu/class/cs25/
+= karpathy | Karpathy | Neural Networks: Zero to Hero | Andrej Karpathy | video course | builds a GPT live in front of your eyes. | https://karpathy.ai/zero-to-hero.html
+= nanogpt | nanoGPT | nanoGPT | Andrej Karpathy | code | a complete training program that one can read in an evening. | https://github.com/karpathy/nanoGPT
+= hfcourse | Hugging Face course | LLM Course | Hugging Face | online course | from the first call of a library to your own fine-tuned model. | https://huggingface.co/learn/llm-course
+= agents | Hugging Face agents | AI Agents Course | Hugging Face | online course | agents with several frameworks, with exercises. | https://huggingface.co/learn/agents-course
+= jax | Scaling Book | How to Scale Your Model | Jacob Austin and others, Google DeepMind | online book, 2025 | the arithmetic of large machines, from one chip to thousands. | free https://jax-ml.github.io/scaling-book/
+= ultra | Ultra-Scale Playbook | The Ultra-Scale Playbook | Hugging Face | online book, 2025 | thousands of measured training runs on many graphics cards. | free https://huggingface.co/spaces/nanotron/ultrascale-playbook
+= fineweb | FineWeb | FineWeb: decanting the web for the finest text data | Hugging Face | online report, 2024 | every step of cleaning web text, with its measured effect. | https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1
+= illustrated | The Illustrated Transformer | The Illustrated Transformer | Jay Alammar | online, 2018 | the pictures with which half the world has understood attention. | https://jalammar.github.io/illustrated-transformer/
+= weng | Weng | Lil'Log | Lilian Weng | online | careful reviews of single topics, with formulas and references. | https://lilianweng.github.io/
+= circuits | Transformer Circuits | Transformer Circuits Thread | Anthropic | online articles | the most detailed look inside language models. | https://transformer-circuits.pub/
+= vllm | vLLM | vLLM: documentation and article on paged attention | Woosuk Kwon and others | online, 2023 | how thousands of users share one model. | https://docs.vllm.ai/
+= owasp | OWASP | Top 10 for Large Language Model Applications | OWASP | online | the list of dangers that every developer should know. | https://genai.owasp.org/
+= vaswani | Attention Is All You Need | Attention Is All You Need | Ashish Vaswani and others | article, 2017 | the article with which it all began. | https://arxiv.org/abs/1706.03762
+= gpt3 | GPT-3 | Language Models are Few-Shot Learners | Tom B. Brown and others | article, 2020 | showed that size brings learning from examples. | https://arxiv.org/abs/2005.14165
+= chinchilla | Chinchilla | Training Compute-Optimal Large Language Models | Jordan Hoffmann and others | article, 2022 | how to divide a computing budget between size and data. | https://arxiv.org/abs/2203.15556
+= instruct | InstructGPT | Training language models to follow instructions with human feedback | Long Ouyang and others | article, 2022 | the recipe that turned text machines into assistants. | https://arxiv.org/abs/2203.02155
+= dpo | DPO | Direct Preference Optimization | Rafael Rafailov and others | article, 2023 | preferences without reinforcement learning. | https://arxiv.org/abs/2305.18290
+= lora | LoRA | LoRA: Low-Rank Adaptation of Large Language Models | Edward J. Hu and others | article, 2021 | fine-tuning on a small computer. | https://arxiv.org/abs/2106.09685
+= roformer | RoFormer | RoFormer: Enhanced Transformer with Rotary Position Embedding | Jianlin Su and others | article, 2021 | positions as rotations. | https://arxiv.org/abs/2104.09864
+= mamba | Mamba | Mamba: Linear-Time Sequence Modeling with Selective State Spaces | Albert Gu and Tri Dao | article, 2023 | the strongest rival of attention. | https://arxiv.org/abs/2312.00752
+= r1 | DeepSeek-R1 | DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning | DeepSeek-AI | article, 2025 | showed openly how reasoning can be learned from rewards alone. | https://arxiv.org/abs/2501.12948
+= llama3 | Llama 3 report | The Llama 3 Herd of Models | Llama team, Meta | article, 2024 | the most complete public report of building a large model. | https://arxiv.org/abs/2407.21783

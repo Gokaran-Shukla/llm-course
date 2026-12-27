@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "LLM Mastery"
+abstract: "An interactive course on large language models, from the first token to training, serving and research, with every idea built in NumPy."
+authors:
+  - family-names: Shukla
+    given-names: Gokaran
+    orcid: "https://orcid.org/0000-0001-9332-3332"
+repository-code: "https://github.com/Gokaran-Shukla/llm-course"
+url: "https://gokaran-shukla.github.io/llm-course/"
+license:
+  - CC-BY-4.0
+  - MIT

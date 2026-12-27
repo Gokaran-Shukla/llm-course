@@ -1,0 +1,409 @@
+@ 01
+plain: A language model answers one question again and again: which word comes next? Out of this simple game come translation, conversation and programs.
+can: explain what a language model calculates
+can: turn scores into probabilities with softmax and temperature
+can: measure a model with cross-entropy and perplexity
+second: 1.4
+words: language model, token, softmax, temperature, cross-entropy, perplexity, n-gram
+all: A language model is a probability distribution over the next token, learned by predicting real text.
+jurafsky | treats n-grams most thoroughly, with smoothing.
+raschka | shows the whole plan of building such a model before the first line of code.
+mackay | explains why predicting well and compressing well are the same.
+alammar | draws the history from word counting to chat assistants.
+burkov | gets from counting to perplexity in a few pages.
+karpathy | begins with a counting model of single letters that you can follow line by line.
+differ: Some start with counting, others directly with neural networks. Here you count first, so that you see what the network has to do better.
+@ 02
+plain: A model doesn't read letters or words. It reads numbers for pieces of text, somewhere between the two. Many of its strange mistakes come from there.
+can: build a tokenizer with byte-pair encoding
+can: read and write bytes in UTF-8
+can: explain errors that come from the tokens
+second: 2.4
+words: tokenizer, byte-pair encoding, vocabulary, special token, chat template, UTF-8
+all: Subword tokens are the compromise between single characters and whole words.
+raschka | tries simple tokenizers first, and then explains why they aren't enough.
+karpathy | devotes a whole long lecture to the tokenizer and its oddities.
+hfcourse | compares BPE, WordPiece and Unigram, each with code.
+jurafsky | connects tokens with the study of words and languages.
+tunstall | shows what happens with several languages.
+cs336 | makes you write a fast tokenizer for a large text.
+differ: The libraries differ in how spaces are treated and what's cut in advance. The principle is the same everywhere.
+@ 03
+plain: Give each word a place in a space with many dimensions. Then let a small network move the places around until its predictions fit. Similar words end up close together, though nobody asked for it.
+can: explain what an embedding is
+can: derive a gradient by hand, and check it with numbers
+can: train a small neural language model
+second: 3.4
+words: embedding, gradient, backpropagation, computational graph, learning rate, Adam, mini-batch
+all: Learning is walking downhill on the loss, with gradients from backpropagation.
+karpathy | writes a tiny automatic differentiation from nothing.
+goodfellow | gives the theory of backpropagation and optimisation.
+prince | has the clearest pictures of loss surfaces.
+bishop | derives the gradients cleanly, step by step.
+d2l | shows formula and running code side by side.
+jurafsky | compares ways of getting word vectors.
+differ: Some let a library do the gradients from the first page. Here you do them by hand once, and never again.
+@ 04
+plain: Each word asks a question, and every earlier word holds up a label. Where question and label fit, the word listens. That's attention, and it's the heart of all these models.
+can: calculate attention by hand for three words
+can: write masked attention with several heads
+can: say what it costs in time and memory
+second: 4.3
+words: attention, query, key, value, causal mask, attention head
+all: Attention is a weighted mean, with weights from the similarity of queries and keys.
+vaswani | is the source, short and still readable.
+illustrated | explains it in pictures, without a prerequisite.
+raschka | builds it up in four stages, each one working code.
+d2l | shows its roots in statistics, as a soft lookup.
+prince | derives why one divides by the root of the dimension.
+bishop | goes from the general idea to the matrix form.
+differ: Rows or columns, and the order of the axes, are different in each source. Always check the shapes.
+@ 05
+plain: A transformer is a stack of the same block: listen to the others, think for yourself, add the result to what was there. Everything else is detail.
+can: assemble a GPT from its parts
+can: count its parameters
+can: explain residual connections and normalisation
+second: 5.5
+words: transformer, residual stream, layer normalisation, feed-forward network, decoder, encoder
+all: Attention moves information between places, the feed-forward network works on each place by itself.
+raschka | assembles GPT-2 and loads the published weights into it.
+nanogpt | shows the complete model in about 300 lines.
+tunstall | compares encoders, decoders and both together.
+alammar | follows a single word on its way through the layers.
+xiao | gives everything in one consistent notation.
+circuits | explains the residual stream as a common channel.
+differ: The first articles normalised after each part, today one does it before. The second is easier to train.
+@ 06
+plain: Training is a simple loop: show a piece of text, compare, correct a little, repeat. The art is in the settings, and in noticing when something is wrong.
+can: write a complete training loop
+can: use warm-up, cosine decay and clipping
+can: find the cause when the loss doesn't fall
+second: 6.4
+words: batch, warm-up, cosine schedule, gradient clipping, overfitting, validation loss, checkpoint
+all: Watch the validation loss, and overfit a single batch before you start anything large.
+karpathy | reproduces GPT-2 in one long session, with all the tricks.
+nanogpt | is the program that you can start tomorrow.
+raschka | shows training and validation curves on a very small text.
+goodfellow | explains why the methods of optimisation work.
+prince | shows how a bad start makes the signals vanish or explode.
+llama3 | reports what goes wrong in a really large run.
+differ: Textbooks show smooth curves. Reports from practice speak of crashes, jumps and restarts. Both belong to the truth.
+@ 07
+plain: Without help, attention sees a bag of words. Rotating the vectors by an angle that grows with the position tells it how far apart two words are.
+can: write rotary positions and check their property
+can: explain why a model fails beyond its trained length
+can: test a long context sensibly
+second: 7.3
+words: positional encoding, RoPE, ALiBi, context window, position interpolation
+all: For language, distances matter more than absolute places.
+roformer | is the source of the rotary method.
+vaswani | explains the original waves.
+weng | collects the variants, with formulas.
+xiao | treats the stretching of the context in detail.
+berryman | shows what the position in the prompt means in practice.
+raschka | uses learned positions, as in GPT-2.
+differ: Older books teach learned or wave-like positions. Nearly all current models rotate.
+@ 08
+plain: Open a current model, and you'll find the old transformer with better parts: simpler normalisation, a gate, fewer labels to remember, and specialists of whom only a few work at a time.
+can: read the configuration of a modern model
+can: calculate its parameters, memory and cache
+can: explain what a mixture of experts saves, and what it doesn't
+second: 8.3, 8.4
+words: RMSNorm, SwiGLU, grouped-query attention, sliding window, mixture of experts, router
+all: Most changes since 2019 save memory or time at the same quality.
+llama3 | gives reasons for each choice, or honestly says that there was none.
+cs336 | compares dozens of published models in tables.
+alammar | shows grouped-query attention in pictures.
+weng | explains the mixture of experts and its balancing.
+jax | calculates what each choice costs on real hardware.
+qai | gives short answers on such details.
+differ: Some laboratories swear by mixtures of experts, others stay with dense models. The first are cheaper to use, the second simpler to train and distribute.
+@ 09
+plain: Attention keeps everything. The rivals keep a summary of fixed size, like a reader who takes notes. That's cheaper, but nobody can quote a book from notes.
+can: write linear attention in both forms
+can: calculate a recurrence in parallel with a scan
+can: say which tasks need exact memory
+second: 9.3
+words: recurrent network, linear attention, state space model, scan, hybrid model
+all: A fixed state makes long texts cheap, and exact recall difficult.
+mamba | is the source of the selective state spaces.
+goodfellow | explains why the older recurrent networks forget.
+jurafsky | teaches LSTMs from the ground up.
+burkov | trains a recurrent network before the transformer.
+d2l | shows gated networks with code.
+cs25 | lets the inventors of the rivals speak for themselves.
+differ: Enthusiasts expect the end of attention, others see a useful complement. The hybrids suggest that the second group is right for now.
+@ 10
+plain: Ten times more computing makes a model better by a predictable amount. So one can plan in advance what a large run will bring, and how large the model should be.
+can: estimate computing, time and energy for a training run
+can: divide a budget between size and data
+can: judge claims about "emergent" abilities
+second: 10.4
+words: FLOP, scaling law, Chinchilla, emergence, compute
+all: The loss follows a power law in size, data and computing.
+chinchilla | is the source of the balanced split.
+gpt3 | was the bet that size alone would help.
+jax | teaches the arithmetic with many exercises.
+cs336 | makes you fit your own laws.
+huyen | explains what this means for people who only use the models.
+llama3 | trains far beyond the "optimal" amount of data, and says why.
+differ: The best split for training isn't the best for use. The newer sources train small models far longer than the law recommends.
+@ 11
+plain: A model is what it has read. Most of the web is rubbish or copied, so the greatest gain in quality comes from throwing things away.
+can: write and judge a filter for web text
+can: find near-duplicates with MinHash
+can: recognise contamination of tests
+second: 11.4
+words: corpus, deduplication, MinHash, contamination, synthetic data, model collapse
+all: Cleaning and removing duplicates pay off more than most changes of the model.
+fineweb | measures the effect of each filter by training models with it.
+llama3 | describes the complete chain, with languages and code.
+manning | explains the shingles that detect copies on the web.
+huyen | tells how to plan, collect and check a data set.
+iusztin | builds a pipeline from start to finish.
+lambert | explains synthetic data for training after the pretraining.
+tunstall | collects a large set of program code.
+differ: Some filter with rules, others with a trained classifier. The second is stronger, but its taste is harder to see through.
+@ 12
+plain: A large model doesn't fit into one card. So data, layers and matrices are divided, and the cards must talk to each other. The art is to talk as little as possible.
+can: calculate the memory of a training run
+can: explain three ways of dividing the work
+can: say why the master copy needs 32 bits
+second: 12.3, 12.5
+words: data parallelism, tensor parallelism, pipeline parallelism, sharding, mixed precision, gradient checkpointing
+all: Memory and communication set the limits, not arithmetic.
+ultra | shows with thousands of measurements what works.
+jax | derives everything from bandwidths and sizes.
+cs336 | explains the building blocks, down to the messages.
+llama3 | counts the failures on 16 000 cards.
+d2l | explains the basics of several devices in simple code.
+xiao | gives a compact overview.
+differ: The names differ between the libraries (ZeRO, FSDP, sharding), the idea is the same.
+@ 13
+plain: You don't have to build a model to have your own. Take a finished one and change it slightly: a narrow strip of new numbers beside the frozen old ones is enough.
+can: write a LoRA layer and explain its start
+can: calculate whether a fine-tuning fits into memory
+can: decide whether you need fine-tuning at all
+second: 13.3
+words: fine-tuning, LoRA, catastrophic forgetting, adapter, QLoRA
+all: Try a better prompt and a search first. Fine-tune for behaviour, not for facts.
+lora | is the source, and explains why low rank is enough.
+raschka | writes LoRA from scratch in an appendix.
+alammar | goes through QLoRA with a real model.
+hfcourse | shows the usual tools in practice.
+huyen | has the best discussion of when it's worth it.
+iusztin | carries it out within a complete project.
+burkov | gives a short complete example.
+differ: Practitioners recommend different ranks and layers. The differences are small, as long as the learning rate fits.
+@ 14
+plain: A text machine continues, an assistant answers. First it imitates good answers, then it learns from comparisons which of two answers people prefer.
+can: prepare conversations with template and mask
+can: train on preferences with DPO
+can: name the side effects, such as flattery
+second: 14.3
+words: instruction tuning, reward model, RLHF, PPO, DPO, KL divergence, reward hacking
+all: Examples teach the form, preferences the finer quality.
+instruct | is the source of the whole recipe.
+dpo | derives how to do without reinforcement learning.
+lambert | is the most complete treatment, with all the variants.
+sutton | teaches the policy gradient from the ground up.
+raschka | tunes a model on instructions with 1100 examples.
+prince | gives a short introduction to reinforcement learning.
+xiao | derives the methods in one notation.
+differ: Large laboratories often still use reinforcement learning, smaller groups mostly DPO. The first gives more control, the second is much simpler.
+@ 15
+plain: What a model can't answer in one go, it can often work out on paper. Rewarded for right results, it learns to think longer and to check itself.
+can: explain why written steps help
+can: combine many attempts with votes or checks
+can: write a small reinforcement learning with GRPO
+second: 15.2
+words: chain of thought, self-consistency, verifier, GRPO, reasoning model
+all: Each written token is another pass through the network, and thus more calculation.
+r1 | shows that reasoning appears from rewards alone.
+reason | codes each method step by step.
+lambert | connects reasoning with the older methods.
+sutton | gives the foundations of learning from rewards.
+weng | reviews the research on thinking time.
+alammar | shows how to get chains of thought by prompting.
+differ: Some speak of real thinking, others of longer calculation. For using it, it's enough that the answers get better, and that one checks them.
+@ 16
+plain: The model gives chances, you throw the dice. How you throw decides whether the text is reliable, lively or nonsense.
+can: use temperature, top-k and top-p sensibly
+can: force an output into a fixed format
+can: explain how a watermark is found
+second: 16.3, 16.4
+words: greedy decoding, sampling, top-k, top-p, beam search, constrained decoding, watermark
+all: The most probable text isn't the best text.
+tunstall | compares all the methods on the same example.
+raschka | adds temperature and top-k to his own model.
+huyen | explains structured output for applications.
+bishop | treats sampling from the mathematical side.
+xiao | treats the search for good outputs systematically.
+berryman | shows how to stop a model at the right place.
+differ: Recommended settings differ widely, since each model was trained differently. Measure with your own tasks.
+@ 17
+plain: Writing is slow because for each word all the weights must be fetched from memory. So one remembers what was calculated, serves many users at once, and lets a small model guess ahead.
+can: build a key-value cache
+can: estimate the speed from the memory bandwidth
+can: explain speculative decoding, and why it's exact
+second: 17.4
+words: KV cache, prefill, memory bandwidth, continuous batching, speculative decoding, throughput, latency
+all: Reading is limited by computing, writing by memory.
+vllm | is the source of the paged memory for the cache.
+jax | calculates speed and cost for real machines.
+huyen | explains what service means for users and costs.
+iusztin | optimises a real service.
+xiao | treats the cache and speculation in theory.
+reason | adds a cache to a self-written model.
+differ: Some optimise for one user, others for the whole server. The two goals pull in opposite directions.
+@ 18
+plain: A number doesn't need 16 bits. Four are mostly enough, if one is careful with the few very large ones. And a small model learns faster from a teacher than from a book.
+can: quantise a matrix with a scale per row
+can: estimate the loss of quality
+can: train a student with a teacher's probabilities
+second: 18.2
+words: quantisation, scale, outlier, pruning, distillation
+all: A larger model in 4 bits beats a smaller one in 16 of the same size.
+tunstall | covers distillation, quantisation and pruning in one chapter, with measurements.
+dmls | puts compression into the context of a running service.
+iusztin | compares the common formats.
+jax | relates bits to speed.
+hfcourse | shows how to load a quantised model in a line.
+qai | explains the differences between the ways of making models smaller.
+differ: The names of formats change every year. The ideas (scales, outliers, groups) remain.
+@ 19
+plain: A good prompt is a clear order to a capable colleague who knows nothing about your work. Show examples, say what to do in doubt, and test it like a program.
+can: write a prompt with task, context, examples and format
+can: decide with a test whether a new version is better
+can: explain how a model learns from examples in the text
+second: 19.1
+words: prompt, in-context learning, few-shot, zero-shot, sign test
+all: Clarity and examples beat tricks.
+gpt3 | is the source of learning from examples in the prompt.
+berryman | teaches how to collect and arrange the context.
+phoenix | summarises it in five principles.
+alammar | builds up a prompt from its parts.
+huyen | treats prompts as something to be versioned and tested.
+xiao | gives an overview of the research.
+differ: Older guides are full of magic words. With newer models they hardly help, and clear descriptions do.
+@ 20
+plain: Let the model take the exam with open books. First find the right pages, then answer from them, with the source. Nearly all errors happen in the finding.
+can: write a search with BM25
+can: explain how text embeddings are trained
+can: measure search and answer separately
+second: 20.2
+words: retrieval, BM25, text embedding, contrastive learning, chunk, reranking, recall
+all: Measure the search first. No prompt repairs a missing page.
+manning | is the foundation: weights, evaluation, latent directions.
+alammar | builds semantic search and trains an embedding model.
+jurafsky | connects classical search with language models.
+iusztin | runs a complete system.
+huyen | compares methods and their costs.
+phoenix | shows how to use vector databases.
+differ: Enthusiasts of vectors and friends of word search have argued for years. In practice one combines them.
+@ 21
+plain: Give the model a list of tools, carry out what it asks for, and show it the result. Repeat. That's an agent. The difficulty is in the reliability, not in the loop.
+can: write an agent loop with safe tools
+can: estimate the success of long tasks
+can: limit what an agent may do
+second: 21.3
+words: agent, tool call, ReAct, orchestration, prompt injection
+all: The model only proposes. Your program decides.
+albada | goes through tools, memory, planning and several agents.
+agents | lets you build agents with several frameworks.
+berryman | explains tool use from the point of view of the prompt.
+huyen | analyses how agents fail.
+phoenix | builds agents step by step.
+lambert | explains how models are trained to use tools.
+differ: Some recommend many cooperating agents, others a single one with good tools. Start with one.
+@ 22
+plain: A model always sounds convincing. So you need test cases, enough of them, and an error bar. Most differences in league tables are smaller than chance.
+can: choose a suitable way of measuring
+can: calculate an interval for each result
+can: check whether a model knows what it doesn't know
+second: 22.3, 22.4
+words: benchmark, bootstrap, confidence interval, calibration, hallucination, model as judge
+all: Your own test on your own task is worth more than any public ranking.
+huyen | has two whole chapters on evaluation, the best in any book.
+jurafsky | explains the statistics of comparisons.
+lambert | shows how much results depend on details of the prompt.
+reason | writes a checker for mathematical answers.
+dmls | treats calibration and tests on subgroups.
+goodfellow | gives the foundations of estimating errors.
+differ: Researchers like fixed tests, companies look at users. One needs both, and they don't always agree.
+@ 23
+plain: All the numbers are open, and still nobody knows how the model does it. With probes, switches and exchanged parts one can find out, piece by piece.
+can: use the logit lens, probes and ablation
+can: explain the induction mechanism
+can: say what superposition is
+second: 23.3
+words: logit lens, probe, ablation, activation patching, induction head, superposition, sparse autoencoder
+all: Reading something off isn't proof that it's used. Interventions show causes.
+circuits | is the source of most of this module's ideas.
+jurafsky | has a chapter that introduces the methods.
+molnar | covers explanations for all kinds of models, and their limits.
+cs25 | has lectures by researchers in this field.
+weng | reviews related work.
+cs224n | gives a lecture on analysis with probes.
+differ: Some hope to understand models completely, others consider partial understanding all that's possible. The tools are the same.
+@ 24
+plain: These models remember private things, obey foreign instructions, and take over prejudices. None of this can be excluded completely. So one plans what must not happen, in several layers.
+can: measure whether a secret was learned by heart
+can: limit the damage of foreign instructions
+can: go through a checklist before publishing
+second: 24.4
+words: memorisation, prompt injection, red teaming, bias, alignment, differential privacy
+all: Don't rely on the good will of the model. Limit what it can do.
+owasp | lists the ten most important dangers for applications.
+christian | tells the history and the people behind the question.
+huyen | treats attacks and defence for one's own services.
+prince | gives a balanced chapter on ethics.
+llama3 | reports how a large model was tested for dangers.
+dmls | explains responsible practice in companies.
+albada | discusses how people and agents share responsibility.
+differ: On the long-term dangers experts disagree widely. On the practical measures of today they largely agree.
+@ 25
+plain: Cut a picture into pieces, treat each piece like a word, and the same machine can read it. The other way round, it can also draw.
+can: cut images into patches and put them together again
+can: explain how pictures and words are connected
+can: train a small model that describes and draws
+second: 25.4
+words: patch, vision transformer, CLIP, diffusion model, multimodal model
+all: Everything that can be turned into a sequence of vectors can go into a transformer.
+alammar | gives a visual introduction to models that see.
+prince | explains diffusion most clearly.
+bishop | connects images, sound and text in one framework.
+foster | compares all the ways of generating images.
+d2l | builds a vision transformer.
+cs25 | reports on robots, images and speech.
+differ: For generating images diffusion and token-by-token methods compete. Both have strengths, and mixtures are common.
+@ 26
+plain: Use the model like a fast assistant who sometimes makes things up. Let it propose, and organise the checking so that it doesn't depend on it.
+can: choose a model and calculate the costs
+can: extract data with automatic checks
+can: correct a biased count with a small sample of your own
+second: 26.4
+words: open weights, extraction, prediction-powered inference, systematic error, reproducibility
+all: Correctness must come from checks, not from trust.
+huyen | helps to decide between buying, renting and building.
+berryman | shows how to divide work into testable steps.
+qai | answers many practical questions briefly.
+hfcourse | makes you independent of a single provider.
+owasp | reminds you what mustn't go into a foreign service.
+molnar | warns against reading too much into models.
+differ: Some advise using a model for everything, others for nothing. Ask for each task: what does an undetected mistake cost?
+@ 27
+plain: Now you put it all together. One program goes from raw text to a small assistant that answers, calculates, and says when it doesn't know.
+can: build and test a complete assistant
+can: write its data sheet
+can: plan the same in real size
+second: 27.4
+words: capstone, data sheet, specification, pretraining, instruction tuning
+all: Write the tests before the model.
+nanogpt | is the next step up in size, still readable.
+cs336 | is the hardest and most complete course to go on with.
+raschka | repeats the way in PyTorch, with real weights.
+llama3 | shows the same stages at the largest scale.
+karpathy | is the best company for long evenings.
+ultra | tells you what awaits you beyond one card.
+differ: Some advise reading first, others building first. You've done both; keep doing so.

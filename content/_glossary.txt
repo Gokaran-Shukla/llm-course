@@ -1,0 +1,157 @@
+ablation :: Switching off a part of a model to see what it was good for.
+activation patching :: Copying one inner result from one run into another, to find out where the decisive information sits.
+Adam :: The usual method of optimisation: it adapts the step for each parameter with running averages of gradient and squared gradient.
+adapter, adapters :: A small trainable addition to a frozen model.
+agent, agents :: A language model in a loop with tools.
+ALiBi :: Positions by penalising attention scores in proportion to the distance.
+alignment :: Making sure that a system pursues what we mean, not only what we wrote down.
+attention :: A weighted mean over other places, with weights calculated from the content.
+attention head, attention heads :: One of several attentions working side by side, each with its own matrices.
+backpropagation :: Calculating all the gradients in one pass from the end to the beginning, with the chain rule.
+batch :: The examples that are processed together in one step.
+beam search :: Keeping the few best beginnings and continuing each of them.
+benchmark, benchmarks :: A public test with fixed tasks.
+bias :: A systematic distortion, for example against a group of people.
+BM25 :: The classic formula for search by words: rare words count more, repetitions less and less.
+bootstrap :: Drawing again and again from one's own data to find the uncertainty of a result.
+byte-pair encoding, BPE :: Building a vocabulary by joining the most frequent neighbouring pair again and again.
+calibration :: Agreement between how sure a model is and how often it's right.
+capstone :: The final project, which joins everything.
+catastrophic forgetting :: Losing old abilities while learning new ones.
+causal mask :: The rule that a place may only look at earlier places.
+chain of thought :: Intermediate steps that a model writes down before the answer.
+chat template :: The fixed form, with special tokens, in which a conversation is written for the model.
+checkpoint, checkpoints :: A saved state of the training.
+Chinchilla :: The study of 2022 that found about 20 tokens per parameter as the best split of a computing budget.
+chunk, chunks :: A piece of a document that's searched as a unit.
+CLIP :: A pair of models that puts pictures and captions into the same space.
+computational graph :: The record of all the calculations, along which gradients flow back.
+compute :: The total number of operations used for training.
+confidence interval, confidence intervals :: The range in which the true value probably lies.
+constrained decoding :: Allowing only tokens that fit a grammar.
+contamination :: Test questions in the training text.
+context window :: The number of tokens that a model can take into account.
+continuous batching :: Deciding after each token anew which requests are processed together.
+contrastive learning :: Pulling matching pairs together and pushing the others apart.
+corpus :: A collection of texts.
+cosine schedule :: A learning rate that falls along half a cosine wave.
+cross-entropy :: The mean of minus the logarithm of the probability given to what really came.
+data parallelism :: Each machine has the whole model and works on its own part of the data.
+data sheet :: A description of a data set or a model: purpose, origin, tests, weaknesses.
+decoder :: A transformer that sees only what came before, and can therefore write.
+deduplication :: Removing copies and near-copies.
+differential privacy :: A provable limit on what can be learned about a single example.
+diffusion model, diffusion models :: A generator that makes pictures by removing noise step by step.
+distillation :: Training a small model with the outputs of a large one.
+DPO :: Direct preference optimisation: learning from comparisons with an ordinary loss.
+embedding, embeddings :: A vector that stands for a token.
+emergence :: An ability that seems to appear suddenly with size.
+encoder :: A transformer that sees the whole text in both directions.
+extraction :: Taking facts out of texts into a fixed form.
+feed-forward network :: The two layers that work on each place by itself.
+few-shot :: With a few examples in the prompt.
+fine-tuning :: Continuing the training of a finished model on special data.
+FLOP, FLOPs :: One floating-point operation; also their number.
+gradient, gradients :: The direction in which the loss rises fastest.
+gradient checkpointing :: Saving memory by calculating intermediate results again in the backward pass.
+gradient clipping :: Limiting the length of the gradient.
+greedy decoding :: Always taking the most probable token.
+grouped-query attention, GQA :: Several query heads share one head for keys and values.
+GRPO :: Reinforcement learning in which each answer is compared with the others to the same question.
+hallucination, hallucinations :: Something made up, told convincingly.
+hybrid model, hybrid models :: A mixture of attention layers and recurrent ones.
+in-context learning :: Taking on a task from examples in the prompt, without changing weights.
+induction head, induction heads :: A head that finds the earlier occurrence of the present token and copies what came next.
+instruction tuning, SFT :: Training on conversations with good answers.
+key, keys :: The vector with which a place announces what it has to offer.
+KL divergence, KL :: A measure of how much one distribution differs from another.
+KV cache :: The stored keys and values of all the earlier tokens.
+language model, language models :: A machine that gives probabilities for the next token.
+latency :: The time that one user waits.
+layer normalisation, LayerNorm :: Bringing each vector to mean 0 and spread 1, then scaling it.
+learning rate :: The size of the steps in training.
+linear attention :: Attention without softmax, which can be calculated as a recurrence.
+logit lens :: Reading a preliminary prediction from an inner layer.
+LoRA :: Fine-tuning with two narrow matrices beside each frozen one.
+memorisation :: Learning texts by heart instead of rules.
+memory bandwidth :: How many bytes per second can be read from memory.
+MinHash :: A short signature of a text from which the similarity to others can be estimated.
+mini-batch :: A small random part of the data, used for one step.
+mixed precision :: Calculating in 16 bits while keeping an exact copy in 32.
+mixture of experts, MoE :: Many feed-forward networks, of which only a few work for each token.
+model as judge :: A model that evaluates the answers of others.
+model collapse :: The narrowing of models that are trained on the output of models.
+multimodal model, multimodal models :: A model for text together with images, sound or actions.
+n-gram, n-grams :: A sequence of n tokens; also the model that counts them.
+open weights :: A model whose numbers anybody can download.
+orchestration :: Coordinating several steps, tools or agents.
+outlier, outliers :: A single unusually large value.
+overfitting :: Learning the training data instead of the rule.
+patch, patches :: A small square cut out of a picture.
+perplexity :: The number of equally likely tokens among which the model is choosing, on the average.
+pipeline parallelism :: Different layers on different machines, as on an assembly line.
+position interpolation :: Squeezing the positions of a long text into the trained range.
+positional encoding :: Any way of telling the model where a token stands.
+PPO :: A method of reinforcement learning that limits how far the model moves in each step.
+prediction-powered inference :: Correcting the count of a model with a small sample judged by hand.
+prefill :: Reading the prompt, all tokens at once.
+pretraining :: The long first training on huge amounts of text.
+probe, probes :: A small classifier that reads a property from inner activations.
+prompt, prompts :: The text given to a model.
+prompt injection :: Foreign instructions hidden in material that the model reads.
+pruning :: Leaving out weights or layers.
+QLoRA :: LoRA beside weights kept in 4 bits.
+quantisation :: Storing numbers with fewer bits.
+query, queries :: The vector with which a place asks for what it needs.
+ReAct :: The pattern "think, act, observe" for agents.
+reasoning model, reasoning models :: A model trained to think at length before it answers.
+recall :: The share of the relevant items that were found.
+recurrent network, recurrent networks :: A network that carries a state of fixed size from step to step.
+red teaming :: Attacking one's own system before others do.
+reproducibility :: The possibility for others to repeat a result.
+reranking :: Putting a first list of search results in a better order with a stronger model.
+residual stream :: The vector that runs through all the layers, and to which each one adds something.
+retrieval :: Finding the right passages before answering.
+reward hacking :: Fulfilling the letter of a reward but not its purpose.
+reward model :: A model that gives a number to an answer, learned from human comparisons.
+RLHF :: Reinforcement learning from human feedback.
+RMSNorm :: Normalisation by the root mean square, without subtracting the mean.
+RoPE :: Rotary positions: queries and keys are rotated by an angle proportional to the place.
+router :: The part of a mixture of experts that chooses the experts.
+sampling :: Drawing the next token at random, according to the probabilities.
+scale :: In quantisation, the step between two neighbouring values.
+scaling law, scaling laws :: The power law with which the loss falls with size, data and computing.
+scan :: Calculating all partial results of a chain in parallel.
+self-consistency :: Taking the most frequent answer out of many attempts.
+sharding :: Dividing parameters or optimiser states among machines.
+sign test :: A simple test for two versions on the same cases, which counts only the differences.
+sliding window :: Attention only to the last few thousand tokens.
+softmax :: The function that turns scores into probabilities.
+sparse autoencoder, sparse autoencoders :: A network that takes mixed activations apart into many rarely active features.
+special token, special tokens :: A token with a technical meaning, such as the end of an answer.
+specification :: What a system should be able to do, and how that's checked.
+speculative decoding :: A small model guesses several tokens ahead, a large one checks them together.
+state space model, state space models :: A linear recurrence with a hidden state, such as Mamba.
+superposition :: Storing more concepts than there are dimensions, in nearly perpendicular directions.
+SwiGLU :: A feed-forward network with a smooth gate.
+synthetic data :: Training text written by models.
+systematic error, systematic errors :: An error that doesn't vanish with more data.
+temperature :: A number that makes the distribution sharper or flatter before drawing.
+tensor parallelism :: Single matrices divided among machines.
+text embedding, text embeddings :: A vector for the meaning of a whole text.
+throughput :: The number of tokens per second for all the users together.
+token, tokens :: The unit of text that a model reads and writes.
+tokenizer, tokenizers :: The program that turns text into numbers and back.
+tool call, tool calls :: Text by which a model asks a program to do something.
+top-k :: Drawing only from the k most probable tokens.
+top-p :: Drawing only from the smallest set of tokens with total probability p.
+transformer, transformers :: The architecture of alternating attention and feed-forward layers.
+UTF-8 :: The usual way of writing all characters as one to four bytes.
+validation loss :: The loss on text that wasn't used for training.
+value, values :: The vector that a place hands over when it's listened to.
+verifier, verifiers :: A program or model that checks an answer.
+vision transformer :: A transformer that reads patches of a picture as tokens.
+vocabulary :: The list of all the tokens.
+warm-up :: Raising the learning rate slowly at the beginning.
+watermark :: A hidden statistical trace in generated text.
+zero-shot :: Without any example in the prompt.
