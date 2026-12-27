@@ -446,7 +446,7 @@ def page(title: str, body: str, nav: str, depth: str = "", extra_head: str = "",
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · {SITE_TITLE}</title>
 <meta name="description" content="{SITE_TAGLINE}">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237c3aed'/><text x='50' y='68' text-anchor='middle' fill='white' font-family='serif' font-weight='bold' font-size='54'>T</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237c3aed'/><text x='50' y='68' text-anchor='middle' fill='white' font-family='serif' font-weight='bold' font-size='54'>L</text></svg>">
 <script>try{{var t=localStorage.getItem('llm-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}}catch(e){{}}</script>
 <link rel="stylesheet" href="{depth}assets/katex/katex.min.css?v={v}">
 <link rel="stylesheet" href="{depth}assets/style.css?v={v}">
@@ -458,7 +458,7 @@ def page(title: str, body: str, nav: str, depth: str = "", extra_head: str = "",
 <div class="progress-bar" id="readbar"></div>
 <header class="topbar">
   <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
-  <a class="brand" href="{depth}index.html"><span class="logo">T</span> <span>{SITE_TITLE}</span></a>
+  <a class="brand" href="{depth}index.html"><span class="logo">L</span> <span>{SITE_TITLE}</span></a>
   <div class="search-wrap">
     <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
     <div id="search-results" class="search-results" hidden></div>
@@ -507,7 +507,7 @@ def card_html(m: dict) -> str:
     return (f'<a class="card" href="modules/{m["id"]}.html" data-mod="{m["id"]}">'
             f'<div class="card-top"><span class="cnum">{m["num"]:02d}</span>{focus}</div>'
             f'<h3>{esc(m["title"])}</h3><p>{esc(m["summary_short"])}</p>'
-            f'<div class="card-foot"><span>{len(m["quizzes"])} quizzes · {len(m["exercises"])} exercises · {m["time"]}</span>'
+            f'<div class="card-foot"><span>{len(m["quizzes"])} quiz{"zes" if len(m["quizzes"]) != 1 else ""} · {len(m["exercises"])} exercise{"s" if len(m["exercises"]) != 1 else ""} · {m["time"]}</span>'
             f'<span class="ring" data-mod="{m["id"]}"></span></div></a>')
 
 
@@ -630,7 +630,7 @@ def build() -> None:
         body = f"""
 <article class="module" data-module="{m['id']}">
   <div class="module-hero">
-    <div class="kicker">Module {m['num']:02d} {focus}{tm}<span class="pill">{r.quiz_count} quizzes</span><span class="pill">{len(r.exercises) - nch} exercise{'s' if len(r.exercises) - nch != 1 else ''}</span>{f'<span class="pill">{nch} circuit challenge{"s" if nch != 1 else ""}</span>' if nch else ""}<span class="pill">{r.n_widgets} interactive</span></div>
+    <div class="kicker">Module {m['num']:02d} {focus}{tm}<span class="pill">{r.quiz_count} quiz{'zes' if r.quiz_count != 1 else ''}</span><span class="pill">{len(r.exercises) - nch} exercise{'s' if len(r.exercises) - nch != 1 else ''}</span>{f'<span class="pill">{nch} circuit challenge{"s" if nch != 1 else ""}</span>' if nch else ""}<span class="pill">{r.n_widgets} interactive</span></div>
     <h1>{esc(m['title'])}</h1>
     <p class="lede">{esc(m['summary'])}</p>
     <div class="mod-score" data-mod="{m['id']}"></div>

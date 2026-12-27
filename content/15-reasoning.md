@@ -3,7 +3,7 @@ title: "Thinking Longer: Reasoning and Reinforcement Learning"
 part: Part IV · From Model to Assistant
 focus: ★★★ Essential
 time: 7 h
-summary: A model that writes down its steps can solve what it can't answer at once. Why - each written token is another pass through the network. Chain of thought, majority votes and their mathematics, verifiers; learning to reason with reinforcement learning and checkable rewards (GRPO); thinking time as a new axis of scaling; and whether the written thoughts are the real ones. Projects - an experiment on steps, and reinforcement learning from scratch.
+summary: A model that writes down its steps can solve what it can't answer at once. Why - each written token is another pass through the network. Chain of thought, majority votes and their mathematics, verifiers; learning to reason with reinforcement learning and checkable rewards (GRPO); thinking time as a new axis of scaling; and whether the written thoughts are the real ones. Project - an experiment on steps, and reinforcement learning from scratch.
 ---
 
 How much is $17\cdot24$? You probably calculate $17\cdot20+17\cdot4$. A language model has the same difficulty: one pass through the network is a fixed amount of calculation, no matter how hard the question is. But it can *write*. And every written word is another pass, which can build on the previous ones.
