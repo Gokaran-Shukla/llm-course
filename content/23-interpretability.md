@@ -222,6 +222,8 @@ Train a model on the stories. Prompt: "Lea has the key. Lea gives the key to Tom
 **Milestones.** Before the first layer the answer isn't readable, at the end it is. A few heads are decisive, most aren't.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 2 minutes in the browser, longer on a phone, and about 9 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import GPT, T, Words, stories, train

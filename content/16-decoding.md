@@ -217,6 +217,8 @@ Train a model on the stories. Write 200 stories with each of several settings. F
 **Milestones.** At low temperature: mostly correct, few different ones. At high temperature: all different, nearly all wrong.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 5 minutes in the browser, longer on a phone, and about 29 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import GPT, Words, stories, train

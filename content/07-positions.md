@@ -179,6 +179,8 @@ Train three small models with a window of 24 tokens: with learned positions, wit
 **Milestones.** At 24 all of them are usable; at 72 one can't be used at all.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 4 minutes in the browser, longer on a phone, and about 23 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import GPT, Words, stories, train, batch, cross_entropy

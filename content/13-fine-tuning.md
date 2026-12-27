@@ -178,6 +178,8 @@ Pretrain a model on stories. Then teach it to answer questions, with only 200 ex
 **Milestones.** Both answer most questions. Compare the loss on stories.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 2 minutes in the browser, longer on a phone, and about 15 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import GPT, T, Adam, Words, stories, questions, train, batch, generate

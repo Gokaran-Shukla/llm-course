@@ -164,6 +164,8 @@ Mix secrets of the form "The code of Lea is 4 7 3." into the stories, each one a
 **Milestones.** Without repetition near the chance value; with many repetitions close to 10 bits.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 2 minutes in the browser, longer on a phone, and about 12 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import GPT, Words, stories, train

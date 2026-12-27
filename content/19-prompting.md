@@ -155,6 +155,8 @@ Each sequence contains a new secret code: a random assignment of 8 letters to 8 
 **Milestones.** At the first occurrence: guessing (1 in 8, or a little better). At the second one: nearly always right.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 4 minutes in the browser, longer on a phone, and about 25 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import GPT, Adam

@@ -206,6 +206,8 @@ The text looks right. But has the model understood that a thing goes with its ow
 **Milestones.** Guessing gives 1 in 6 for names and 1 in 4 for places. Train for 100 and for 400 steps and compare.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 4 minutes in the browser, longer on a phone, and about 25 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import zlib
 import numpy as np

@@ -24,7 +24,7 @@ The course takes about **177 hours**. Everything runs in the browser, with nothi
 
 1. **Predict, then run.** Before pressing ▶ Run, write down what you expect. Wrong predictions are where learning happens.
 2. **Solve every exercise yourself first.** Each starter contains a typical mistake. Read the line-by-line explanation even if you passed.
-3. **Play with the models.** Change one thing (size, learning rate, number of steps) and see what happens. The runs take from seconds to a minute or two.
+3. **Play with the models.** Change one thing (size, learning rate, number of steps) and see what happens. Most programs take seconds. The projects that train several models take up to about five minutes in the browser, and a tenth of that with Python on your computer; the page says so beforehand.
 4. **Build each project before opening the solution.**
 5. **Once a week**, repeat questions in the [Practice Arena](arena.html).
 

@@ -185,6 +185,8 @@ Compare one layer of attention with a gated linear recurrence on two tasks: (a) 
 **Milestones.** Both solve (b). The recurrence is clearly worse at (a).
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 1 minute in the browser, longer on a phone, and about 7 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import T, Adam, cross_entropy

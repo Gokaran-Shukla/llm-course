@@ -88,6 +88,8 @@ Write the complete program: data, tokenizer, pretraining, instruction tuning, to
 **Milestones.** After the pretraining: correct stories. After the tuning: the table of section 27.1 fulfilled, or nearly so, and you know *why* not where it isn't.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 4 minutes in the browser, longer on a phone, and about 24 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import re
 import numpy as np

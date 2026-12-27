@@ -67,7 +67,7 @@
       worker.onmessage = (e) => { const w = waiting.get(e.data.id); if (!w) return; if (e.data.status === "done") { waiting.delete(e.data.id); w.resolve(e.data); } else w.progress(e.data); };
       worker.onerror = (e) => { waiting.forEach((w) => w.reject(new Error(e.message || "Python worker error"))); waiting.clear(); worker = null; };
     }
-    function run(code, tests, progress = () => {}, timeoutMs = 420000) {
+    function run(code, tests, progress = () => {}, timeoutMs = 1500000) {
       if (!worker) start();
       const id = ++seq;
       return new Promise((resolve, reject) => {

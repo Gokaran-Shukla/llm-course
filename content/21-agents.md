@@ -193,6 +193,8 @@ Train two small models on additions of two- and three-digit numbers. One must wr
 **Milestones.** With the same training the one with the tool is far better.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 6 minutes in the browser, longer on a phone, and about 33 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import GPT, Adam

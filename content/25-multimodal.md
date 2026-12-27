@@ -158,6 +158,8 @@ Pictures of 8 × 8 pixels show a shape (square, cross, frame or line) at one of 
 **Milestones.** Nearly all descriptions right; the drawn pictures show what was asked for.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 2 minutes in the browser, longer on a phone, and about 11 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import GPT, Adam

@@ -230,6 +230,8 @@ Train a small model to answer questions, with examples in two styles, half and h
 **Milestones.** From about 50 % to nearly 80 % complete within 20 steps. Then train longer and watch the right names, not only the loss.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 3 minutes in the browser, longer on a phone, and about 17 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import GPT, T, Adam, Words, logsoftmax

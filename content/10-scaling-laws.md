@@ -167,6 +167,8 @@ Train small models with 1000 to 60 000 parameters on the stories with the same n
 **Milestones.** Smaller models are worse in an orderly way; the largest differences are at the small end.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 3 minutes in the browser, longer on a phone, and about 18 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import GPT, Words, stories, train, batch

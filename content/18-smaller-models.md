@@ -157,6 +157,8 @@ Train a model. Round all its matrices to 8, 6, 4, 3 and 2 bits, with one scale p
 **Milestones.** 8 bits: no difference. Somewhere below 4 bits it breaks.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 3 minutes in the browser, longer on a phone, and about 20 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import GPT, Adam, Words, stories, train, batch, softmax

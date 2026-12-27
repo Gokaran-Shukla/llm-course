@@ -203,6 +203,8 @@ Train a model with too little data for too long, so that it learns by heart. Suc
 **Milestones.** The ECE falls to less than half; the accuracy stays exactly the same.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 1 minute in the browser, longer on a phone, and about 7 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import GPT, Words, stories, train, batch

@@ -187,6 +187,8 @@ Train a model with *bad* examples: in half of them the name in the answer is cho
 **Milestones.** From below 60 % to above 95 %.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 2 minutes in the browser, longer on a phone, and about 14 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import GPT, Adam, Words

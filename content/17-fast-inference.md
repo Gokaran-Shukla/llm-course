@@ -214,6 +214,8 @@ Train a large and a small model on the stories. Implement speculative decoding, 
 **Milestones.** Clearly fewer than one pass per token.
 
 :::answer Full solution with line-by-line explanation
+*This program trains real models. It takes roughly 2 minutes in the browser, longer on a phone, and about 15 seconds with Python on a computer (copy it next to `tinyllm.py`).*
+
 ```python
 import numpy as np
 from tinyllm import GPT, Words, stories, train
